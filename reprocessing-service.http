@@ -1,0 +1,76 @@
+# Archivo de pruebas para el Servicio de Reprocesos
+# Usar con la extensión REST Client de VS Code
+
+# Configuración base
+@baseUrl = http://localhost:7002
+
+### =================================================================
+### HEALTH CHECK
+### =================================================================
+
+### 1. Verificar estado del servicio
+GET {{baseUrl}}/health
+
+### =================================================================
+### ÓRDENES DE PRODUCCIÓN - AUTENTICACIÓN AUTOMÁTICA
+### =================================================================
+
+# NOTA: La autenticación ahora es AUTOMÁTICA y TRANSPARENTE
+# No necesitas obtener tokens manualmente ni enviar headers Authorization
+# El servicio maneja todo internamente usando las variables de entorno
+
+### 2. Obtener todas las órdenes de producción (sin filtros)
+GET {{baseUrl}}/api/orders/production
+
+### 3. Obtener órdenes de producción con filtro de código de material
+GET {{baseUrl}}/api/orders/production?material_code=ABC
+
+### 4. Obtener órdenes de producción con filtro de orden
+GET {{baseUrl}}/api/orders/production?order=ORD001
+
+### 5. Obtener órdenes de producción con filtro de cliente
+GET {{baseUrl}}/api/orders/production?customer_id=123
+
+### 6. Obtener órdenes de producción con límite
+GET {{baseUrl}}/api/orders/production?limit=5
+
+### 7. Obtener órdenes de producción con paginación
+GET {{baseUrl}}/api/orders/production?limit=10&offset=20
+
+### 8. Obtener órdenes de producción con múltiples filtros
+GET {{baseUrl}}/api/orders/production?material_code=ABC&order=ORD001&customer_id=123&limit=5&offset=0
+
+### 9. Obtener orden de producción por ID
+GET {{baseUrl}}/api/order/production/123
+
+### =================================================================
+### PRUEBAS DE ERRORES
+### =================================================================
+
+### 10. Buscar orden que no existe (debe retornar 404)
+GET {{baseUrl}}/api/order/production/999999
+
+### =================================================================
+### INSTRUCCIONES DE USO
+### =================================================================
+
+# 1. Asegúrate de que el servicio esté ejecutándose en el puerto 7002
+#    npm run dev
+
+# 2. Asegúrate de tener configuradas las variables de entorno en .env:
+#    USER_API_ODOO=reprocesos@premexcorp.com
+#    PASS_API_ODOO=RPr45698-*
+
+# 3. ¡Eso es todo! La autenticación ocurre automáticamente.
+#    Simplemente ejecuta las solicitudes en cualquier orden.
+
+# 4. El servicio:
+#    - Realiza login automáticamente al inicio
+#    - Renueva tokens antes de que expiren
+#    - Maneja errores de autenticación internamente
+#    - Te permite enfocarte solo en consumir los datos
+
+# 5. Si hay problemas de autenticación, revisa:
+#    - Que las variables de entorno estén configuradas
+#    - Que las credenciales sean válidas
+#    - Que la API externa esté disponible
